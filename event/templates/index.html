@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Language Processing Laboratory</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- DataTables Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    
+    <!-- Custom Glassmorphism CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- App Wrapper -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar-wrapper">
+            <div class="sidebar-header">
+                <div id="brandHome" class="sidebar-brand" role="button" tabindex="0">
+                    <i class="fas fa-brain-circuit brand-icon animate-pulse"></i>
+                    <span>NLP Laboratory</span>
+                </div>
+                <button class="btn sidebar-mobile-close d-lg-none text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-tab="tab-dashboard">
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-preprocessing">
+                            <i class="fas fa-sliders-h"></i><span>Preprocessing</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-morph-analysis">
+                            <i class="fas fa-crop-alt"></i><span>Morphological Analysis</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-morph-gen">
+                            <i class="fas fa-cog"></i><span>Morphological Generation</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-stemming">
+                            <i class="fas fa-project-diagram"></i><span>Stemming & Lemma</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-pos-tagger">
+                            <i class="fas fa-tags"></i><span>POS Tagger</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-chunker">
+                            <i class="fas fa-tree"></i><span>Chunker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-viva">
+                            <i class="fas fa-graduation-cap"></i><span>Viva Questions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-tab="tab-about">
+                            <i class="fas fa-circle-info"></i><span>About Project</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Sidebar Footer Controls -->
+                <div class="sidebar-footer">
+                </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-panel">
+            
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="container-fluid d-flex align-items-center justify-content-between p-0">
+                    <div class="d-flex align-items-center">
+                        <button class="btn sidebar-mobile-toggle d-lg-none me-3 text-white">
+                            <i class="fas fa-bars fs-4"></i>
+                        </button>
+                        <h1 class="nav-title" id="pageTitle">Dashboard</h1>
+                    </div>
+                    
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="status-badge">
+                            <span class="status-indicator time-badge"><span id="serverTime">20:25</span></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Panels (Single Page Application) -->
+            <div class="content-wrapper">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section class="tab-content-panel active" id="tab-dashboard">
+                    <!-- Hero Section -->
+                    <div class="glass-card hero-section mb-4">
+                        <div class="hero-overlay"></div>
+                        <div class="row align-items-center z-index-1">
+                            <div class="col-lg-8">
+                                <span class="badge bg-primary-gradient mb-2 px-3 py-2 text-uppercase">Experimentation Center</span>
+                                <h2 class="hero-title">Natural Language Processing Laboratory</h2>
+                                <p class="hero-lead">Enter text below to run all NLP core experiments concurrently. View tokenizations, stems, lemmas, POS tags, and syntactic chunks instantly.</p>
+                            </div>
+                            <div class="col-lg-4 text-center d-none d-lg-block">
+                                <i class="fas fa-microchip hero-large-icon text-primary animate-pulse"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- Unified Quick Run Area -->
+                        <div class="quick-run-box mt-4">
+                            <div class="input-group-wrapper">
+                                <textarea id="dashboardInput" class="form-control glass-input" rows="3" placeholder="Enter a sentence or paragraph to run all experiments... (e.g., 'The quick brown fox jumps over the lazy dog. NLP is very powerful!')"></textarea>
+                                <div class="input-actions-bar mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-secondary-glass btn-sm" id="btnDashExample">
+                                            <i class="fas fa-magic me-1"></i> Example Text
+                                        </button>
+                                        <button class="btn btn-danger-glass btn-sm" id="btnDashClear">
+                                            <i class="fas fa-trash-alt me-1"></i> Clear
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-primary-glass px-4" id="btnDashRun">
+                                        <span class="btn-text"><i class="fas fa-play-circle me-2 animate-spin-hover"></i> Run Experiment</span>
+                                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+                            <div class="glass-card stat-card">
+                                <div class="stat-icon-wrapper text-primary">
+                                    <i class="fas fa-circle-nodes"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="statTotalRuns">0</h3>
+                                    <span>Total Lab Runs</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+                            <div class="glass-card stat-card">
+                                <div class="stat-icon-wrapper text-success">
+                                    <i class="fas fa-stopwatch"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="statAvgTime">0 ms</h3>
+                                    <span>Avg. Latency</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3 mb-md-0">
+                            <div class="glass-card stat-card">
+                                <div class="stat-icon-wrapper text-warning">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="statDbSize">0</h3>
+                                    <span>History Entries</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <div class="glass-card stat-card">
+                                <div class="stat-icon-wrapper text-purple">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="statSessionLogs">0</h3>
+                                    <span>System Logs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid of Experiment Entry points -->
+                    <h4 class="section-subtitle mb-3 text-white"><i class="fas fa-flask me-2"></i>Available Laboratory Experiments</h4>
+                    <div class="row mb-4">
+                        <!-- Preprocessing Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-preprocessing">
+                                <div class="experiment-icon text-info"><i class="fas fa-sliders-h"></i></div>
+                                <h5>1. Text Preprocessing</h5>
+                                <p>Perform tokenization, clean words, and calculate frequencies with token distributions.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <!-- Morphological Analysis Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-morph-analysis">
+                                <div class="experiment-icon text-primary"><i class="fas fa-crop-alt"></i></div>
+                                <h5>2. Morphological Analysis</h5>
+                                <p>Decompose words into Prefix, Suffix, and Root elements. Inspect word composition structures.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <!-- Morphological Generation Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-morph-gen">
+                                <div class="experiment-icon text-success"><i class="fas fa-cog"></i></div>
+                                <h5>3. Morphological Generation</h5>
+                                <p>Generate morphological variations from a root word and inspect their grammatical types in real time.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <!-- Stemming & Lemmatization Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-stemming">
+                                <div class="experiment-icon text-warning"><i class="fas fa-project-diagram"></i></div>
+                                <h5>4. Stemming & Lemmatization</h5>
+                                <p>Compare Porter stemmer, Lancaster stemmer, and WordNet lemmatizers side by side.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <!-- POS Tagger Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-pos-tagger">
+                                <div class="experiment-icon text-danger"><i class="fas fa-tags"></i></div>
+                                <h5>5. POS Tagger</h5>
+                                <p>Tag words grammatical parts-of-speech with responsive color-coded badges and overall stats.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        <!-- Chunker Card -->
+                        <div class="col-xl-4 col-md-6 mb-3">
+                            <div class="glass-card experiment-card h-100" data-target="tab-chunker">
+                                <div class="experiment-icon text-purple"><i class="fas fa-tree"></i></div>
+                                <h5>6. Phrase Chunker</h5>
+                                <p>Extract NP, VP, and PP phrases. Visualize structural tree nodes interactively.</p>
+                                <button class="btn btn-sm btn-link-glass mt-auto">Open Lab <i class="fas fa-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History and Execution Logs -->
+                    <div class="row">
+                        <div class="col-lg-6 mb-3 mb-lg-0">
+                            <div class="glass-card table-card h-100">
+                                <div class="card-header-bar d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="m-0 text-white"><i class="fas fa-history me-2 text-warning"></i>Result History Logs</h5>
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <input type="text" id="historySearch" class="form-control form-control-sm glass-input" placeholder="Search history..." style="max-width: 150px;">
+                                        <button class="btn btn-sm btn-danger-glass" id="btnClearHistory"><i class="fas fa-trash-alt"></i></button>
+                                    </div>
+                                </div>
+                                <div class="history-list-wrapper" id="historyListContainer">
+                                    <!-- History items will be loaded dynamically -->
+                                    <p class="text-center text-muted my-5">No laboratory history logs found. Run a new experiment!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="glass-card log-card h-100">
+                                <div class="card-header-bar d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="m-0 text-white"><i class="fas fa-file-invoice me-2 text-purple"></i>Live Server Logs</h5>
+                                    <button class="btn btn-sm btn-secondary-glass" id="btnRefreshLogs"><i class="fas fa-sync-alt"></i></button>
+                                </div>
+                                <div class="logs-console" id="logsConsole">
+                                    <!-- Logs dynamically loaded -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2. TEXT PREPROCESSING VIEW -->
+                <section class="tab-content-panel" id="tab-preprocessing">
+                    <div class="row">
+                        <!-- Input Control -->
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-keyboard me-2"></i>Lab Input</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Input Text</label>
+                                    <textarea id="preprocessInput" class="form-control glass-input" rows="6" placeholder="Enter paragraph to preprocess..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Filters & Processing Options</label>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="prepOptStops" checked>
+                                        <label class="form-check-label text-white" for="prepOptStops">Remove Stopwords</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="prepOptPunct" checked>
+                                        <label class="form-check-label text-white" for="prepOptPunct">Remove Punctuation</label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="prepOptNums" checked>
+                                        <label class="form-check-label text-white" for="prepOptNums">Remove Numbers</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="prepOptLower" checked>
+                                        <label class="form-check-label text-white" for="prepOptLower">Convert to Lowercase</label>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary-glass btn-sm w-50" id="btnPrepExample">Example Input</button>
+                                    <button class="btn btn-danger-glass btn-sm w-50" id="btnPrepClear">Clear</button>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-3" id="btnPrepRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Run Preprocessing</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Output Results -->
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="prepOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-sliders-h fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter text and click run to view the preprocessed tokens and chart distributions.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <!-- Results header with actions -->
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-success-glass text-success" id="prepExecTime">Execution: 0.00ms</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="copyText('prepTokensContainer')"><i class="far fa-copy"></i> Copy Tokens</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="downloadCSV('prep')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="printCard('prepOutputCard', 'Text Preprocessing')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Core Metrics Row -->
+                                    <div class="row text-center mb-4">
+                                        <div class="col-4">
+                                            <div class="metric-box glass-card py-2">
+                                                <h4 class="text-white m-0" id="prepMetricWords">0</h4>
+                                                <small class="text-muted">Words</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="metric-box glass-card py-2">
+                                                <h4 class="text-white m-0" id="prepMetricChars">0</h4>
+                                                <small class="text-muted">Characters</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="metric-box glass-card py-2">
+                                                <h4 class="text-white m-0" id="prepMetricSents">0</h4>
+                                                <small class="text-muted">Sentences</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Token Containers -->
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Cleaned Tokens</label>
+                                        <div class="token-container" id="prepTokensContainer"></div>
+                                    </div>
+
+                                    <!-- Graphs row -->
+                                    <div class="row">
+                                        <div class="col-md-7 mb-3 mb-md-0">
+                                            <div class="chart-container-wrapper p-2 glass-card">
+                                                <h6 class="text-center text-white mb-2">Word Frequency Chart</h6>
+                                                <canvas id="prepFreqChart" height="200"></canvas>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="chart-container-wrapper p-2 glass-card">
+                                                <h6 class="text-center text-white mb-2">Token Distribution</h6>
+                                                <canvas id="prepDistChart" height="200"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 3. MORPHOLOGICAL ANALYSIS VIEW -->
+                <section class="tab-content-panel" id="tab-morph-analysis">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-crop-alt me-2"></i>Morphological Split</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Single Word Input</label>
+                                    <input type="text" id="morphWordInput" class="form-control glass-input" placeholder="e.g. unhappiness, redoing, misunderstood">
+                                    <div class="form-text text-muted">Do not enter spaces or punctuation. Enter words with common affixes.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Try Popular Examples</label>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <button class="btn btn-xs btn-secondary-glass morph-shortcut">unhappiness</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-shortcut">redoing</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-shortcut">misunderstood</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-shortcut">deforestation</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-shortcut">irregularity</button>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-2" id="btnMorphRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Analyze Morphology</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="morphOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-crop-alt fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter a single word and click analyze to decompose its morphological components.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <span class="badge bg-success-glass text-success" id="morphExecTime">Execution: 0.00ms</span>
+                                        <button class="btn btn-sm btn-secondary-glass" onclick="printCard('morphOutputCard', 'Morphological Analysis')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                    </div>
+                                    
+                                    <!-- Morph Structure Card Display -->
+                                    <div class="morph-structure-display text-center mb-5 py-4">
+                                        <div class="morph-bracket-wrapper d-flex justify-content-center align-items-center gap-3 flex-wrap">
+                                            <div class="morph-block-val" id="morphPrefixVal">
+                                                <span class="morph-block-label text-muted">Prefix</span>
+                                                <h2 class="text-info m-0" id="morphPrefix">un</h2>
+                                            </div>
+                                            <div class="morph-plus"><i class="fas fa-plus text-muted fs-4"></i></div>
+                                            <div class="morph-block-val highlight-root">
+                                                <span class="morph-block-label text-muted">Root Word</span>
+                                                <h1 class="text-success m-0" id="morphRoot">happy</h1>
+                                            </div>
+                                            <div class="morph-plus"><i class="fas fa-plus text-muted fs-4"></i></div>
+                                            <div class="morph-block-val id-morphSuffixVal">
+                                                <span class="morph-block-label text-muted">Suffix</span>
+                                                <h2 class="text-warning m-0" id="morphSuffix">ness</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Table / Breakdown details -->
+                                    <div class="glass-card p-3">
+                                        <table class="table table-borderless text-white m-0">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-muted" style="width: 200px;">Analyzed Word:</td>
+                                                    <td class="fw-bold" id="morphDetailWord">unhappiness</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Morphological Structure:</td>
+                                                    <td class="text-info font-monospace" id="morphDetailStructure">un- + happy + -ness</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-muted">Word Character Length:</td>
+                                                    <td id="morphDetailLength">11 characters</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 4. MORPHOLOGICAL GENERATION VIEW -->
+                <section class="tab-content-panel" id="tab-morph-gen">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-cog me-2"></i>Morphological Generation</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Root Word Input</label>
+                                    <input type="text" id="morphGenInput" class="form-control glass-input" placeholder="e.g. play, happy, develop, study">
+                                    <div class="form-text text-muted">Enter a base root word. We will apply morphological rules to inflect and derive variants.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Try Root Examples</label>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <button class="btn btn-xs btn-secondary-glass morph-gen-shortcut">play</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-gen-shortcut">happy</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-gen-shortcut">develop</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-gen-shortcut">study</button>
+                                        <button class="btn btn-xs btn-secondary-glass morph-gen-shortcut">create</button>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-2" id="btnMorphGenRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Generate Variants</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="morphGenOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-cog fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter a base root word and click generate to view all grammatically verified derivations and inflections.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-success-glass text-success" id="morphGenExecTime">Execution: 0.00ms</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="downloadCSV('morphGen')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="printCard('morphGenOutputCard', 'Morphological Generation')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Interactive Datatable -->
+                                    <div class="table-responsive">
+                                        <table class="table table-striped text-white" id="morphGenTable" style="width: 100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Root Word</th>
+                                                    <th>Generated Word</th>
+                                                    <th>Word Type (POS)</th>
+                                                    <th>Formation Rule / Affix</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="morphGenTableBody">
+                                                <!-- Populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5. STEMMING & LEMMATIZATION VIEW -->
+                <section class="tab-content-panel" id="tab-stemming">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-project-diagram me-2"></i>Comparison Controls</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Input Sentence</label>
+                                    <textarea id="stemInput" class="form-control glass-input" rows="6" placeholder="Enter sentence... (e.g., 'The studies of computer sciences are stabilizing our societies.')"></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary-glass btn-sm w-50" id="btnStemExample">Example Input</button>
+                                    <button class="btn btn-danger-glass btn-sm w-50" id="btnStemClear">Clear</button>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-3" id="btnStemRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Compare Stem & Lemma</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="stemOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-project-diagram fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter a sentence and click run to compare Porter Stemmer, Lancaster Stemmer, and Lemmatization outcomes side-by-side.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-success-glass text-success" id="stemExecTime">Execution: 0.00ms</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="downloadCSV('stem')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="printCard('stemOutputCard', 'Stemming vs Lemmatization')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Table view of comparison -->
+                                    <div class="table-responsive mb-4">
+                                        <table class="table table-striped text-white" id="stemComparisonTable" style="width: 100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th>Original Word</th>
+                                                    <th>POS Tag</th>
+                                                    <th>Porter Stem</th>
+                                                    <th>Lancaster Stem</th>
+                                                    <th>WordNet Lemma</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="stemComparisonBody">
+                                                <!-- Dynamic -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- Explanatory educational notes -->
+                                    <h5 class="text-white mb-3 mt-4"><i class="fas fa-info-circle text-info me-2"></i>Analysis and Linguistic Comparison</h5>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <div class="glass-card p-3 h-100">
+                                                <h6 class="text-warning mb-2">Stemming (Porter / Lancaster)</h6>
+                                                <p class="text-muted small m-0" id="stemExplStem">Stemming uses simple, rule-based heuristics...</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <div class="glass-card p-3 h-100">
+                                                <h6 class="text-success mb-2">Lemmatization (WordNet)</h6>
+                                                <p class="text-muted small m-0" id="stemExplLemma">Lemmatization uses a vocabulary database...</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="glass-card p-3">
+                                                <h6 class="text-info mb-2">Porter vs Lancaster Stemmer</h6>
+                                                <p class="text-muted small m-0" id="stemExplPorterLancaster">Porter Stemmer is moderate and uses a 5-phase algorithm...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 6. POS TAGGER VIEW -->
+                <section class="tab-content-panel" id="tab-pos-tagger">
+                    <div class="row">
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-tags me-2"></i>POS Tagger Input</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Input Sentence</label>
+                                    <textarea id="posInput" class="form-control glass-input" rows="6" placeholder="Enter sentence to tag... (e.g., 'The experienced scientist conducts complex experiments daily.')"></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary-glass btn-sm w-50" id="btnPosExample">Example Input</button>
+                                    <button class="btn btn-danger-glass btn-sm w-50" id="btnPosClear">Clear</button>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-3" id="btnPosRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Tag Parts of Speech</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="posOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-tags fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter a sentence and click run to view color-coded POS tagged badges and tag statistics.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-success-glass text-success" id="posExecTime">Execution: 0.00ms</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="copyText('posBadgesContainer')"><i class="far fa-copy"></i> Copy Tagged</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="downloadCSV('pos')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="printCard('posOutputCard', 'Parts of Speech Tagging')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Badges display -->
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Color-Coded Sentences</label>
+                                        <div class="pos-badges-container" id="posBadgesContainer">
+                                            <!-- Dynamically filled with words & badges -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Double panel for tag definitions list & stats chart -->
+                                    <div class="row mt-4">
+                                        <div class="col-md-5 mb-3 mb-md-0">
+                                            <div class="glass-card p-3">
+                                                <h6 class="text-dark mb-3">Grammar Tag Legend</h6>
+                                                <div class="d-flex flex-column gap-2">
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span class="badge badge-noun">NN</span>
+                                                        <small class="text-muted">Noun (Blue)</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span class="badge badge-verb">VB</span>
+                                                        <small class="text-muted">Verb (Green)</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span class="badge badge-adjective">JJ</span>
+                                                        <small class="text-muted">Adjective (Orange)</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span class="badge badge-adverb">RB</span>
+                                                        <small class="text-muted">Adverb (Purple)</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span class="badge bg-secondary">Other</span>
+                                                        <small class="text-muted">Conjunction/Pronoun (Gray)</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <div class="chart-container-wrapper p-2 glass-card">
+                                                <h6 class="text-center text-white mb-2">POS Category Distribution</h6>
+                                                <canvas id="posDistributionChart" height="180"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 7. CHUNKER VIEW -->
+                <section class="tab-content-panel" id="tab-chunker">
+                    <div class="row">
+                        <!-- Left controls -->
+                        <div class="col-lg-4 mb-4">
+                            <div class="glass-card">
+                                <h5 class="text-white mb-3"><i class="fas fa-tree me-2"></i>Chunker Settings</h5>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Input Sentence</label>
+                                    <textarea id="chunkerInput" class="form-control glass-input" rows="4" placeholder="Enter sentence... (e.g., 'The smart student reads a very thick book in the library.')"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <label class="form-label text-muted m-0">Regexp Chunk Grammar</label>
+                                        <button class="btn btn-xs btn-link-glass text-info p-0" id="btnResetGrammar">Reset Grammar</button>
+                                    </div>
+                                    <textarea id="chunkerGrammar" class="form-control glass-input font-monospace small" rows="5" placeholder="Define grammar..."></textarea>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary-glass btn-sm w-50" id="btnChunkExample">Example Input</button>
+                                    <button class="btn btn-danger-glass btn-sm w-50" id="btnChunkClear">Clear</button>
+                                </div>
+                                <button class="btn btn-primary-glass w-100 mt-3" id="btnChunkRun">
+                                    <span class="btn-text"><i class="fas fa-flask me-2"></i>Run Chunker Parser</span>
+                                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Outputs -->
+                        <div class="col-lg-8">
+                            <div class="glass-card output-panel-card" id="chunkerOutputCard">
+                                <div class="output-placeholder py-5 text-center text-muted">
+                                    <i class="fas fa-tree fs-1 mb-3 animate-pulse"></i>
+                                    <p>Enter a sentence and click run to analyze and visualize the phrase chunks hierarchically.</p>
+                                </div>
+                                <div class="output-content-box d-none">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-success-glass text-success" id="chunkExecTime">Execution: 0.00ms</span>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-sm btn-secondary-glass" onclick="printCard('chunkerOutputCard', 'Syntactic Chunker')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bracketed Tree Text -->
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Bracketed Text Notation</label>
+                                        <div class="bracketed-console" id="chunkerBracketed">
+                                            (S (NP The/DT smart/JJ student/NN) (VP reads/VBZ) (NP a/DT very/RB thick/JJ book/NN) (PP in/IN (NP the/DT library/NN)))
+                                        </div>
+                                    </div>
+
+                                    <!-- Extracted Phrases -->
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Extracted Phrases</label>
+                                        <div class="row">
+                                            <div class="col-md-4 mb-2">
+                                                <div class="glass-card p-2 h-100 border-noun">
+                                                    <span class="badge badge-noun mb-2">Noun Phrases (NP)</span>
+                                                    <ul class="phrase-list text-white ps-3 small m-0" id="chunkerListNP"></ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-2">
+                                                <div class="glass-card p-2 h-100 border-verb">
+                                                    <span class="badge badge-verb mb-2">Verb Phrases (VP)</span>
+                                                    <ul class="phrase-list text-white ps-3 small m-0" id="chunkerListVP"></ul>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4 mb-2">
+                                                <div class="glass-card p-2 h-100 border-adverb">
+                                                    <span class="badge bg-secondary mb-2">Prep Phrases (PP)</span>
+                                                    <ul class="phrase-list text-white ps-3 small m-0" id="chunkerListPP"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Visual Collapsible Tree -->
+                                    <div>
+                                        <label class="form-label text-muted">Collapsible Parse Tree Visualizer</label>
+                                        <div class="tree-visualizer-container glass-card p-3" id="chunkTreeVisualizer">
+                                            <!-- Rendered tree structured HTML -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 8. VIVA QUESTIONS SECTION -->
+                <section class="tab-content-panel" id="tab-viva">
+                    <div class="glass-card mb-4 text-center py-4 bg-primary-gradient-trans">
+                        <i class="fas fa-graduation-cap fs-1 text-white mb-2 animate-pulse"></i>
+                        <h4 class="text-white">Academic Examination Guide</h4>
+                        <p class="text-muted m-0">Review core viva voce questions, detailed answers, and linguistic explanations for each NLP experiment.</p>
+                    </div>
+
+                    <div class="accordion" id="vivaAccordion">
+                        
+                        <!-- Preprocessing -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseOne">
+                                    <span class="viva-number me-3">01</span> Text Preprocessing Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseOne" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>What is the significance of text preprocessing in NLP?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Text preprocessing cleans raw text to reduce noise, handles capitalization, and standardizes vocabulary to optimize computational efficiency and accuracy.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            Raw human language is highly redundant and inconsistent. Preprocessing tasks like lowercase conversion, stopword removal, and punctuation stripping reduce the total dimension (vocabulary size) of the input, directly preventing overfitting in downstream machine learning algorithms. It transforms unstructured text into standardized, feature-ready tokens.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="viva-q-box">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>Why is stopword removal not always recommended?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Removing stopwords can destroy syntactical contexts and syntactic dependencies, causing failures in sequence models, sentiment analysis, and machine translation.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            While stopwords (e.g., 'not', 'but', 'no') hold low information density for search indexing, they represent vital grammatical modifiers. In sentiment classification, stripping 'not' from 'not happy' flips the sentiment entirely. Similarly, modern LLMs depend on sequential positions, meaning stopwords must be preserved for coherent embedding generations.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Morphological Analysis -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseTwo">
+                                    <span class="viva-number me-3">02</span> Morphological Analysis Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>What is a morpheme, and how does it differ from a phoneme?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> A morpheme is the smallest meaningful unit of language, whereas a phoneme is the smallest unit of sound that can distinguish words.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            Morphemes convey actual meaning or grammatical functions. For example, 'unhappiness' contains three morphemes: the prefix 'un-' (meaning 'not'), the root 'happy' (base concept), and the suffix '-ness' (denoting quality/state). Phonemes, conversely, are sound segments (like the /h/ or /p/ sound) and carry no standalone semantic meanings.
+                                        </div>
+                                    </div>
+
+                                    <div class="viva-q-box">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>Define inflectional and derivational morphology.</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Inflectional morphology adapts words to fit grammatical relations (e.g. tense, number) without altering the word's category. Derivational morphology forms new words, typically changing the POS category.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            - <strong>Inflectional:</strong> 'play' (Verb) + '-s' = 'plays' (still a Verb).
+                                            - <strong>Derivational:</strong> 'play' (Verb) + '-ful' = 'playful' (becomes an Adjective). Derivations represent changes in semantics or category, creating distinct lexicon entries.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Morphological Generation -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseThree">
+                                    <span class="viva-number me-3">03</span> Morphological Generation Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseThree" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>What are spelling adjustments (morphotactics) in morphological generation?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Morphotactics are language-specific phonetic/spelling rules applied when attaching morphemes together, modifying the character interfaces to form correct words.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            Simply concatenating root words and affixes creates invalid spellings. Generation engines must apply morphotactic transformations:
+                                            1. <em>Consonant Doubling:</em> 'run' + 'ing' -> 'running' (to keep vowel short).
+                                            2. <em>Silent e Deletion:</em> 'skate' + 'ing' -> 'skating'.
+                                            3. <em>y-to-i Mutation:</em> 'happy' + 'ness' -> 'happiness'.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stemming and Lemmatization -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseFour">
+                                    <span class="viva-number me-3">04</span> Stemming & Lemmatization Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseFour" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>Why is Lemmatization generally more accurate than Stemming?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Lemmatization uses dictionary databases and morphological analysis considering contextual POS tags. Stemming uses raw heuristics that slice characters blindly.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            Stemmers cut word suffixes iteratively. For example, Porter stemmer reduces 'studies' and 'studying' to the non-word stem 'studi'. Lemmatizers query structural lexicons (like WordNet). By feeding the POS tag (e.g. verb), a lemmatizer correctly maps 'was' to 'be' and 'studies' to 'study'.
+                                        </div>
+                                    </div>
+
+                                    <div class="viva-q-box">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>What are over-stemming and under-stemming?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Over-stemming occurs when two semantically distinct words are cut to the same stem. Under-stemming occurs when two related words are not reduced to the same stem.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            - <strong>Over-stemming:</strong> 'universal', 'universe', and 'university' might all be stemmed to 'univers' by aggressive stemmers, conflating academic education with outer space.
+                                            - <strong>Under-stemming:</strong> 'adhere' and 'adhesion' might stem to 'adher' and 'adhes', failing to link their shared conceptual root.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- POS Tagging -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseFive">
+                                    <span class="viva-number me-3">05</span> POS Tagging Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseFive" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>Explain how lexical ambiguity is resolved during POS Tagging.</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Lexical ambiguity is resolved by evaluating surrounding word contexts, utilizing statistical transition probabilities (HMMs) or perceptron classifier contexts.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            Consider: 'The trash can (Noun) contains trash' vs 'I can (Modal) run'. A tagger resolves 'can' based on preceding tags. In the first case, Determiner ('The') + Noun Modifier ('trash') predicts a Noun. In the second, Pronoun ('I') predicts a Modal or auxiliary verb. Modern taggers learn these tag sequence distributions from large annotated corpora.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chunking -->
+                        <div class="accordion-item glass-accordion-item mb-2">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#vivaCollapseSix">
+                                    <span class="viva-number me-3">06</span> Chunking Questions
+                                </button>
+                            </h2>
+                            <div id="vivaCollapseSix" class="accordion-collapse collapse" data-bs-parent="#vivaAccordion">
+                                <div class="accordion-body text-white">
+                                    <div class="viva-q-box mb-4">
+                                        <h6 class="text-info"><i class="far fa-question-circle me-2"></i>What is shallow parsing (chunking) compared to deep syntactic parsing?</h6>
+                                        <p class="mb-2"><strong>Answer:</strong> Shallow parsing groups contiguous words into non-overlapping syntactic phrases (chunks) without resolving global sentence hierarchy. Deep parsing maps full nested trees showing overall subject-object dependencies.</p>
+                                        <div class="explanation-box glass-card p-3 small text-muted">
+                                            <i class="fas fa-info-circle me-1 text-success"></i> <strong>Linguistic Explanation:</strong> 
+                                            - <strong>Chunking (Shallow):</strong> Extracts flat tags like `[NP The dog]` `[VP chased]` `[NP the cat]`. The phrases do not overlap.
+                                            - <strong>Deep Parsing:</strong> Identifies that the entire sequence forms a Sentence (S), where the NP acts as Subject and the VP contains a Direct Object NP, resolving complex clausal relationships.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 9. ABOUT PROJECT VIEW -->
+                <section class="tab-content-panel" id="tab-about">
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="glass-card h-100">
+                                <h4 class="text-white mb-3"><i class="fas fa-circle-info text-info me-2"></i>Project Background</h4>
+                                <p class="text-muted">The <strong>Natural Language Processing Laboratory</strong> is designed as a state-of-the-art interactive teaching platform. It demonstrates how textual data undergoes structural processing in computational pipelines.</p>
+                                <p class="text-muted">By wrapping classical tokenization, morphological operations, stemming comparisons, lexical categorization, and syntactic parsing into a modern dashboard, students can instantly visualize theory in practice.</p>
+                                
+                                <h5 class="text-white mt-4 mb-3"><i class="fas fa-microchip text-primary me-2"></i>Pipeline Flow</h5>
+                                <div class="flow-step glass-card p-2 mb-2 d-flex align-items-center">
+                                    <span class="badge bg-primary me-3">Step 1</span>
+                                    <small class="text-muted">Raw Text Preprocessing & Cleaning</small>
+                                </div>
+                                <div class="flow-step glass-card p-2 mb-2 d-flex align-items-center">
+                                    <span class="badge bg-success me-3">Step 2</span>
+                                    <small class="text-muted">Morphological Splitting & Grammatical Tagging</small>
+                                </div>
+                                <div class="flow-step glass-card p-2 d-flex align-items-center">
+                                    <span class="badge bg-warning me-3">Step 3</span>
+                                    <small class="text-muted">Syntactic Chunk Parsing & Hierarchical Visualization</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 mb-4">
+                            <div class="glass-card h-100">
+                                <h4 class="text-white mb-3"><i class="fas fa-server text-success me-2"></i>Technical Stack</h4>
+                                <ul class="list-group list-group-flush bg-transparent text-white border-0">
+                                    <li class="list-group-item bg-transparent text-white border-bottom border-light px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fab fa-python text-primary me-2 fs-5"></i>Flask (Python Backend)</span>
+                                        <span class="badge bg-secondary-glass text-dark">v3.1.3</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-white border-bottom border-light px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-book-open text-success me-2 fs-5"></i>NLTK (Natural Language Toolkit)</span>
+                                        <span class="badge bg-secondary-glass text-dark">v3.9.4</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-white border-bottom border-light px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-brain text-info me-2 fs-5"></i>spaCy (Industrial NLP)</span>
+                                        <span class="badge bg-secondary-glass text-dark">v3.8.14</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-white border-bottom border-light px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-database text-warning me-2 fs-5"></i>SQLite (Result History Storage)</span>
+                                        <span class="badge bg-secondary-glass text-dark">Local Database</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-white border-bottom border-light px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-chart-pie text-purple me-2 fs-5"></i>Chart.js (Visual Analytics)</span>
+                                        <span class="badge bg-secondary-glass text-dark">v4.4.x</span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-white border-0 px-0 py-3 d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-table text-danger me-2 fs-5"></i>DataTables (Interactive Grids)</span>
+                                        <span class="badge bg-secondary-glass text-dark">v1.13.x</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <footer class="app-footer text-center py-3 mt-auto">
+                <div class="container-fluid text-muted small">
+                    <p class="m-0">&copy; 2026 Darshu, All rights reserved.</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index: 1100;">
+        <!-- Filled dynamically -->
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery (for DataTables) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Frontend JS logic -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
